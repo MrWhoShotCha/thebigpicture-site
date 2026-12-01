@@ -57,8 +57,8 @@ function header(path) {
   return `<header class="site-header">
   <div class="bar">
     <a class="brand" href="/" aria-label="The Big Picture film/photography, home">
-      <img class="brand-mark" src="/brand/mark-light.png" alt="" width="194" height="320">
-      <img class="brand-word" src="/brand/wordmark-light.png" alt="The Big Picture film/photography" width="516" height="160">
+      <img class="brand-mark" src="/brand/mark-cream.png" alt="" width="674" height="1100">
+      <span class="brand-text"><span class="brand-name">The <span class="big">Big</span> Picture</span><span class="brand-sub">Film · Photography</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">${nav}<a class="book" href="/book/">Book a shoot</a></nav>
@@ -76,7 +76,7 @@ function footer() {
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="brand brand-foot"><img class="brand-mark" src="/brand/mark-light.png" alt="" width="194" height="320" loading="lazy"><img class="brand-word" src="/brand/wordmark-light.png" alt="The Big Picture film/photography" width="516" height="160" loading="lazy"></div>
+        <div class="brand brand-foot"><span class="seal" aria-hidden="true"><svg viewBox="0 0 420 420"><defs><path id="sealRing" d="M 30,210 a 180,180 0 1,1 360,0 a 180,180 0 1,1 -360,0"/></defs><circle cx="210" cy="210" r="206" fill="none" stroke="#E9A24C" stroke-width="3"/><circle cx="210" cy="210" r="152" fill="none" stroke="#E9A24C" stroke-width="2"/><text fill="#F0ECE4" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="27" letter-spacing="5"><textPath href="#sealRing" textLength="1110" lengthAdjust="spacing" dy="9">THE BIG PICTURE · FILM / PHOTOGRAPHY · ATLANTA, GA ·</textPath></text></svg><img src="/brand/mark-cream.png" alt="" width="674" height="1100" loading="lazy"></span><span class="brand-text"><span class="brand-name">The <span class="big">Big</span> Picture</span><span class="brand-sub">Film · Photography</span></span></div>
         <p style="margin-top:16px;max-width:420px">${esc(site.travelNote)}</p>
       </div>
       <div><h4>Explore</h4><ul>${NAV.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}<li><a href="/book/">Book a shoot</a></li></ul></div>
@@ -112,11 +112,12 @@ function layout({ path, title, description, body, jsonLd = "", scripts = "", hom
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site.domain}${ogImage || "/brand/og-image.jpg"}">
 <meta name="theme-color" content="#070d13">
-<link rel="icon" href="/favicon-64.png" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Barlow+Condensed:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/styles.css">
 ${jsonLd}
 </head>
@@ -249,7 +250,7 @@ function cameraSVG() {
   <path d="M 446 74 L 450 60 Q 451 56 456 56 H 504 Q 509 56 510 60 L 514 74 Z" fill="#202327" filter="url(#silicone)"/>
   <path d="M 452 59 H 508" stroke="#c9d4de" stroke-width="1" opacity=".35"/>
   <rect x="418" y="96" width="124" height="27" rx="3" fill="#060607" stroke="#3a3f45" stroke-width="1"/>
-  <image href="/brand/wordmark-light.png" x="423" y="98.5" width="114" height="22" preserveAspectRatio="xMidYMid meet"/>
+  <text x="480" y="114.5" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="600" font-size="15.5" textLength="108" lengthAdjust="spacingAndGlyphs" fill="#F0ECE4">The <tspan fill="#D62828">Big</tspan> Picture</text>
 
   <!-- front details -->
   <circle cx="168" cy="206" r="20" fill="url(#hole)"/>
