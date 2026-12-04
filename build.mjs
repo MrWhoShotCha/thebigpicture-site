@@ -462,7 +462,7 @@ function servicesPage() {
       <h2>${esc(s.name)}</h2>
       <span class="price-tag">${esc(s.startingAt)}</span>
       <p class="muted">${esc(s.blurb)}</p>
-      <div class="btn-row"><a class="btn btn-primary" href="/book/?service=${s.category}">Book</a>${catBySlug[s.category] ? `<a class="btn" href="/work/${s.category}/">See the work</a>` : ""}</div>
+      <div class="btn-row"><a class="btn btn-primary" href="/book/?service=${s.bookAs || s.category}">Book</a>${catBySlug[s.category] ? `<a class="btn" href="/work/${s.category}/">See the work</a>` : ""}</div>
     </div>
     ${s.tiers.length ? `<div class="tiers">${s.tiers.map((t, i) => `<div class="tier${s.tiers.length === 3 && i === 1 ? " featured" : ""}"><h3>${esc(t.name)}</h3><p>${esc(t.includes)}</p></div>`).join("")}</div>` : `<div class="tier"><h3>Custom quote</h3><p>Tell me about the project and I'll put together a proposal that fits it.</p></div>`}
   </article>`).join("")}
@@ -516,7 +516,7 @@ ${ctaBand()}`;
 }
 
 function bookPage() {
-  const opts = categories.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join("") + `<option value="retainer">Monthly content retainer</option><option value="other">Something else</option>`;
+  const opts = categories.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>` + (c.slug === "weddings" ? `<option value="engagement">Engagement session</option>` : "")).join("") + `<option value="retainer">Monthly content retainer</option><option value="other">Something else</option>`;
   const body = `
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow">Book</p><h1>Book a shoot</h1>

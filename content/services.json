@@ -84,6 +84,28 @@
     ]
   },
   {
+    "id": "engagements",
+    "name": "Engagement Sessions",
+    "category": "weddings",
+    "bookAs": "engagement",
+    "startingAt": "Photo $750 · Video $950 · Photo + Video $1,500",
+    "blurb": "Your story before the big day. Made for save-the-dates, announcements and your wedding website.",
+    "tiers": [
+      {
+        "name": "Photo",
+        "includes": "$750. Up to 2 hours, 1-2 locations and an outfit change. About 40 lightly edited photos, 10 fully retouched, online gallery"
+      },
+      {
+        "name": "Photo + Video",
+        "includes": "$1,500. Up to 3 hours. Everything in both packages, ready for save-the-dates and your wedding website"
+      },
+      {
+        "name": "Video",
+        "includes": "$950. Up to 2 hours. A 60-90 second cinematic love-story film, plus a vertical cut for social"
+      }
+    ]
+  },
+  {
     "id": "portraits",
     "name": "Portraits",
     "category": "portraits-headshots",
