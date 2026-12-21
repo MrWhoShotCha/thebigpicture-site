@@ -8,15 +8,33 @@
     "tiers": [
       {
         "name": "Basic",
-        "includes": "One location, short edit"
+        "price": "$800–$1,000",
+        "details": [
+          "One location",
+          "A short edit, under 2 minutes",
+          "Made for a website, ads or social"
+        ],
+        "deposit": 400
       },
       {
         "name": "Premium",
-        "includes": "Concept, multiple setups, polished edit"
+        "price": "$1,800–$3,000",
+        "details": [
+          "A concept built with you",
+          "Multiple setups",
+          "A polished edit and color grade"
+        ],
+        "deposit": 900
       },
       {
         "name": "Commercial",
-        "includes": "Larger brands, full production"
+        "price": "$3,500+",
+        "details": [
+          "For larger brands",
+          "Full production, with a crew when the job needs one",
+          "Scope and schedule set in your proposal"
+        ],
+        "deposit": 1750
       }
     ]
   },
@@ -29,15 +47,31 @@
     "tiers": [
       {
         "name": "Starter",
-        "includes": "2 short videos and 1 mini photo session a month"
+        "price": "$1,200 / month",
+        "details": [
+          "2 short videos a month",
+          "1 mini photo session a month"
+        ],
+        "deposit": 600
       },
       {
         "name": "Growth",
-        "includes": "4 short videos and 1 photo session a month"
+        "price": "$1,800 / month",
+        "details": [
+          "4 short videos a month",
+          "1 photo session a month"
+        ],
+        "deposit": 900
       },
       {
         "name": "Premium",
-        "includes": "6 short videos, 2 photo sessions and a monthly content calendar"
+        "price": "$2,500 / month",
+        "details": [
+          "6 short videos a month",
+          "2 photo sessions a month",
+          "A monthly content calendar"
+        ],
+        "deposit": 1250
       }
     ]
   },
@@ -50,15 +84,34 @@
     "tiers": [
       {
         "name": "Basic",
-        "includes": "One location, one day, simple edit"
+        "price": "$1,200–$1,500",
+        "details": [
+          "One location",
+          "One shoot day",
+          "A simple edit"
+        ],
+        "deposit": 600
       },
       {
         "name": "Standard",
-        "includes": "Concept, 1-2 locations, edit, color grade"
+        "price": "$2,000–$2,800",
+        "details": [
+          "A concept built with you",
+          "1–2 locations",
+          "Edit and color grade"
+        ],
+        "deposit": 1000
       },
       {
         "name": "Premier",
-        "includes": "Full concept, crew, multiple locations, extra deliverables"
+        "price": "$3,500–$5,000+",
+        "details": [
+          "Full concept",
+          "A crew",
+          "Multiple locations",
+          "Extra deliverables"
+        ],
+        "deposit": 1750
       }
     ]
   },
@@ -71,15 +124,111 @@
     "tiers": [
       {
         "name": "Half Day",
-        "includes": "Wedding party and ceremony. Video: 5-minute highlight film. Photo: about 200 lightly edited photos, 15 fully retouched"
+        "price": "From $1,200",
+        "details": [
+          "Wedding party and ceremony"
+        ],
+        "options": [
+          {
+            "label": "Video",
+            "price": "$1,500",
+            "items": [
+              "Pre-wedding and ceremony",
+              "5-minute highlight film"
+            ]
+          },
+          {
+            "label": "Photo",
+            "price": "$1,200",
+            "items": [
+              "Wedding party and ceremony",
+              "About 200 lightly edited photos",
+              "15 fully retouched"
+            ]
+          },
+          {
+            "label": "Video + Photo",
+            "price": "$2,400",
+            "note": "Save $300",
+            "items": [
+              "Everything in both",
+              "A second shooter from my team"
+            ]
+          }
+        ]
       },
       {
         "name": "Full Day",
-        "includes": "Pre-wedding, ceremony and reception. Video: 5-minute highlight film and full ceremony edit. Photo: about 400 lightly edited photos, 25 retouched, online gallery"
+        "price": "From $1,800",
+        "details": [
+          "Pre-wedding, ceremony and reception"
+        ],
+        "options": [
+          {
+            "label": "Video",
+            "price": "$2,500",
+            "items": [
+              "Pre-wedding, ceremony and reception",
+              "5-minute highlight film",
+              "Full ceremony edit"
+            ]
+          },
+          {
+            "label": "Photo",
+            "price": "$1,800",
+            "items": [
+              "The full day",
+              "About 400 lightly edited photos",
+              "25 fully retouched",
+              "Online gallery"
+            ]
+          },
+          {
+            "label": "Video + Photo",
+            "price": "$3,800",
+            "note": "Save $500",
+            "items": [
+              "Everything in both",
+              "A second shooter from my team"
+            ]
+          }
+        ]
       },
       {
         "name": "Premium",
-        "includes": "Full day with a second shooter. Video: 8-10 minute film, 60-second social teaser, speeches edit. Photo: engagement session, 40 retouched"
+        "price": "From $2,800",
+        "details": [
+          "Full day with a second shooter"
+        ],
+        "options": [
+          {
+            "label": "Video",
+            "price": "$3,500+",
+            "items": [
+              "Full day with a second shooter",
+              "8–10 minute film",
+              "60-second social teaser",
+              "Speeches edit"
+            ]
+          },
+          {
+            "label": "Photo",
+            "price": "$2,800",
+            "items": [
+              "Full day with a second shooter",
+              "Engagement session",
+              "40 fully retouched"
+            ]
+          },
+          {
+            "label": "Video + Photo",
+            "price": "$5,500+",
+            "note": "Save $800+",
+            "items": [
+              "Everything in both"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -93,15 +242,36 @@
     "tiers": [
       {
         "name": "Photo",
-        "includes": "$750. Up to 2 hours, 1-2 locations and an outfit change. About 40 lightly edited photos, 10 fully retouched, online gallery"
+        "price": "$750",
+        "details": [
+          "Up to 2 hours",
+          "1–2 locations and an outfit change",
+          "About 40 lightly edited photos",
+          "10 fully retouched",
+          "Online gallery"
+        ],
+        "deposit": 375
       },
       {
         "name": "Photo + Video",
-        "includes": "$1,500. Up to 3 hours. Everything in both packages, ready for save-the-dates and your wedding website"
+        "price": "$1,500",
+        "details": [
+          "Up to 3 hours",
+          "Everything in the Photo and Video packages",
+          "Ready for save-the-dates and your wedding website",
+          "Save $200 against booking both separately"
+        ],
+        "deposit": 750
       },
       {
         "name": "Video",
-        "includes": "$950. Up to 2 hours. A 60-90 second cinematic love-story film, plus a vertical cut for social"
+        "price": "$950",
+        "details": [
+          "Up to 2 hours",
+          "A 60–90 second cinematic love-story film",
+          "A vertical cut for social"
+        ],
+        "deposit": 475
       }
     ]
   },
@@ -114,11 +284,20 @@
     "tiers": [
       {
         "name": "Standard",
-        "includes": "About 2 hours, 6 edited images"
+        "price": "$600–$800",
+        "details": [
+          "About a 2-hour session",
+          "6 fully edited images"
+        ],
+        "deposit": 300
       },
       {
         "name": "Premium",
-        "includes": "Extended session and more edited images"
+        "price": "Custom quote",
+        "details": [
+          "A longer session",
+          "More edited images"
+        ]
       }
     ]
   },
@@ -131,11 +310,20 @@
     "tiers": [
       {
         "name": "Individual",
-        "includes": "Per-person session with retouched finals"
+        "price": "$250–$400 per person",
+        "details": [
+          "A per-person session",
+          "Retouched final images"
+        ],
+        "deposit": 125
       },
       {
         "name": "Team day",
-        "includes": "Your whole team in one day, one consistent look"
+        "price": "Custom quote",
+        "details": [
+          "Your whole team in one day",
+          "One consistent look across everyone"
+        ]
       }
     ]
   },

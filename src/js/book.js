@@ -12,6 +12,8 @@
 
   const params = new URLSearchParams(location.search);
   const pre = params.get("service");
+  const pkg = params.get("package");
+  if (pkg && form.project && !form.project.value) form.project.value = `I'm interested in ${pkg}.\n\n`;
   if (pre) {
     const opt = form.service.querySelector(`option[value="${CSS.escape(pre)}"]`);
     if (opt) form.service.value = pre;

@@ -1,0 +1,56 @@
+// Services page: each package card opens a breakdown of what's included and what it costs.
+(() => {
+  const dlg = document.getElementById("pkg");
+  const dataEl = document.getElementById("pkg-data");
+  if (!dlg || !dataEl) return;
+  const services = JSON.parse(dataEl.textContent);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  // Deposit is 50% of the lowest number in a price like "$1,800–$3,000" or "$950".
+  const deposit = (price) => {
+    const m = String(price).match(/\$([\d,]+)/);
+    return m ? money(parseInt(m[1].replace(/,/g, ""), 10) / 2) : "";
+  };
+  const list = (items) => `<ul class="pkg-list">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  let opener = null;
+
+  function open(svcId, tierIndex, btn) {
+    const s = services.find((x) => x.id === svcId);
+    const t = s && s.tiers[tierIndex];
+    if (!t) return;
+    opener = btn;
+    $("pkgService").textContent = s.name;
+    $("pkgTitle").textContent = t.name;
+    $("pkgPrice").textContent = t.price || "";
+    let html = "";
+    if (t.options && t.options.length) {
+      html += list(t.details || []);
+      html += `<div class="pkg-options">${t.options.map((o) => `
+        <div class="pkg-opt">
+          <h3>${esc(o.label)}</h3>
+          <div class="pkg-opt-price">${esc(o.price)}${o.note ? ` <span class="pkg-save">${esc(o.note)}</span>` : ""}</div>
+          ${list(o.items || [])}
+          <p class="pkg-dep">Deposit to book: ${esc(deposit(o.price))}</p>
+        </div>`).join("")}</div>`;
+    } else {
+      html += list(t.details || []);
+      const dep = /\$/.test(t.price || "") ? deposit(t.price) : "";
+      html += dep ? `<p class="pkg-dep">Deposit to book: ${esc(dep)}${/–|\+/.test(t.price) ? " (from)" : ""}</p>` : `<p class="pkg-dep">Priced after a quick call about what you need.</p>`;
+    }
+    $("pkgBody").innerHTML = html;
+    $("pkgBook").href = `/book/?service=${encodeURIComponent(s.book)}&package=${encodeURIComponent(s.name + " · " + t.name)}`;
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    $("pkgClose").focus();
+  }
+
+  function close() {
+    if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+  }
+
+  dlg.addEventListener("close", () => { if (opener) opener.focus(); });
+  $("pkgClose").addEventListener("click", close);
+  // Clicking the dark area around the panel closes it.
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  document.querySelectorAll(".tier-btn").forEach((b) => b.addEventListener("click", () => open(b.dataset.svc, Number(b.dataset.tier), b)));
+})();

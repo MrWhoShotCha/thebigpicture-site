@@ -464,7 +464,7 @@ function servicesPage() {
       <p class="muted">${esc(s.blurb)}</p>
       <div class="btn-row"><a class="btn btn-primary" href="/book/?service=${s.bookAs || s.category}">Book</a>${catBySlug[s.category] ? `<a class="btn" href="/work/${s.category}/">See the work</a>` : ""}</div>
     </div>
-    ${s.tiers.length ? `<div class="tiers">${s.tiers.map((t, i) => `<div class="tier${s.tiers.length === 3 && i === 1 ? " featured" : ""}"><h3>${esc(t.name)}</h3><p>${esc(t.includes)}</p></div>`).join("")}</div>` : `<div class="tier"><h3>Custom quote</h3><p>Tell me about the project and I'll put together a proposal that fits it.</p></div>`}
+    ${s.tiers.length ? `<div class="tiers">${s.tiers.map((t, i) => `<button type="button" class="tier tier-btn${s.tiers.length === 3 && i === 1 ? " featured" : ""}" data-svc="${s.id}" data-tier="${i}" aria-haspopup="dialog"><h3>${esc(t.name)}</h3><span class="tier-price">${esc(t.price || "")}</span><p>${esc((t.details || []).slice(0, 2).join(" · "))}</p><span class="tier-more">See the breakdown <span aria-hidden="true">→</span></span></button>`).join("")}</div>` : `<div class="tier"><h3>Custom quote</h3><p>Tell me about the project and I'll put together a proposal that fits it.</p></div>`}
   </article>`).join("")}
 </div></section>
 <section class="rule"><div class="wrap">
@@ -476,7 +476,16 @@ function servicesPage() {
   </div>
 </div></section>
 ${ctaBand()}`;
-  write("/services/", layout({ path: "/services/", title: "Services & Pricing", description: "Packages and starting prices for music videos, commercials, monthly content retainers, weddings, portraits, headshots and events in Atlanta.", body }));
+  const pkgData = JSON.stringify(services.map(({ id, name, bookAs, category, tiers }) => ({ id, name, book: bookAs || category, tiers }))).replace(/</g, "\\u003c");
+  const pkgDialog = `
+<dialog class="pkg" id="pkg" aria-labelledby="pkgTitle"><div class="pkg-inner">
+  <div class="pkg-head"><div><p class="eyebrow" id="pkgService"></p><h2 id="pkgTitle"></h2><span class="price-tag" id="pkgPrice"></span></div><button type="button" class="btn close-btn" id="pkgClose" aria-label="Close">✕ Close</button></div>
+  <div id="pkgBody"></div>
+  <ul class="pkg-terms"><li>50% deposit locks your date. The balance is due before final delivery.</li><li>Outside Atlanta, travel and lodging are billed on top, plus a travel day rate.</li><li>Your exact quote comes after a quick call, so it fits what you need.</li></ul>
+  <div class="btn-row"><a class="btn btn-primary" id="pkgBook" href="/book/">Book this package</a></div>
+</div></dialog>
+<script type="application/json" id="pkg-data">${pkgData}</script>`;
+  write("/services/", layout({ path: "/services/", title: "Services & Pricing", description: "Packages and prices for music videos, commercials, monthly content retainers, weddings, engagement sessions, portraits, headshots and events in Atlanta.", body: body + pkgDialog, scripts: `<script src="/assets/js/packages.js" defer></script>` }));
 }
 
 function aboutPage() {
