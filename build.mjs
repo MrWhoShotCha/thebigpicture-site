@@ -112,7 +112,7 @@ function layout({ path, title, description, body, jsonLd = "", scripts = "", hom
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.domain}${ogImage || "/brand/og-image.jpg"}">
+<meta property="og:image" content="${site.domain}${ogImage || "/brand/og-image-2026.jpg"}">
 <meta name="theme-color" content="#070d13">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
@@ -296,7 +296,7 @@ function home() {
     name: site.name,
     description: site.positioning,
     url: site.domain,
-    image: site.domain + "/brand/og-image.jpg",
+    image: site.domain + "/brand/og-image-2026.jpg",
     logo: site.domain + "/icon-512.png",
     founder: { "@type": "Person", name: site.owner, alternateName: site.alias },
     address: { "@type": "PostalAddress", addressLocality: "Atlanta", addressRegion: "GA", addressCountry: "US" },
