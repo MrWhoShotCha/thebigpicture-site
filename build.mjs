@@ -18,6 +18,7 @@ const YEAR = new Date().getFullYear();
 
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const catBySlug = Object.fromEntries(categories.map((c) => [c.slug, c]));
+const payLine = site.payments ? [site.payments.cashapp && `Cash App ${site.payments.cashapp}`, site.payments.zelle && `Zelle ${site.payments.zelle}`, site.payments.applepay && `Apple Pay ${site.payments.applepay}`].filter(Boolean).join(" · ") : "";
 const igUrl = site.instagram ? `https://instagram.com/${site.instagram.replace(/^@/, "")}` : "";
 const pages = [];
 
@@ -71,6 +72,7 @@ function footer() {
     site.email && `<li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>`,
     site.phone && `<li><a href="tel:${esc(site.phone.replace(/[^\d+]/g, ""))}">${esc(site.phone)}</a></li>`,
     igUrl && `<li><a href="${igUrl}" rel="noopener">Instagram @${esc(site.instagram.replace(/^@/, ""))}</a></li>`,
+    payLine && `<li class="foot-pay">Pay with ${esc(payLine)}</li>`,
   ].filter(Boolean).join("");
   return `<footer class="site-footer">
   <div class="wrap">
@@ -126,7 +128,6 @@ ${jsonLd}
 <a class="skip-link" href="#main">Skip to content</a>
 ${brandify(page)}
 ${data}
-<script src="/assets/js/debug.js"></script>
 <script src="/assets/js/site.js" defer></script>
 ${scripts}
 </body>
@@ -472,7 +473,7 @@ function servicesPage() {
   <div class="notes" style="margin-top:28px">
     <div class="note"><h3>Add-ons</h3><p>Rush delivery, extra revisions, extra locations, usage rights and raw footage are priced separately. Weddings can add extra hours and albums.</p></div>
     <div class="note"><h3>Travel</h3><p>Outside Atlanta, travel, lodging and meals are billed on top of your package, plus a travel day rate for time in transit.</p></div>
-    <div class="note"><h3>Payment</h3><p>50% deposit to book your date. The balance is due before final delivery. Monthly retainers are paid in full at the start of each month.</p></div>
+    <div class="note"><h3>Payment</h3><p>50% deposit to book your date. The balance is due before final delivery. Monthly retainers are paid in full at the start of each month.${payLine ? ` Pay with ${esc(payLine)}.` : ""}</p></div>
   </div>
 </div></section>
 ${ctaBand()}`;
@@ -521,7 +522,7 @@ function faqPage() {
 </div></section>
 ${ctaBand()}`;
   const jsonLd = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) })}</script>`;
-  write("/faq/", layout({ path: "/faq/", title: "FAQ", description: "Deposits, travel, turnaround, raw footage, usage rights and how to prepare for your shoot with The Big Picture.", body, jsonLd }));
+  write("/faq/", layout({ path: "/faq/", title: "FAQ", description: "Deposits, payment, retainers, engagement sessions, travel, turnaround, raw footage, usage rights and how to prepare for your shoot with The Big Picture.", body, jsonLd }));
 }
 
 function bookPage() {
@@ -530,6 +531,7 @@ function bookPage() {
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow">Book</p><h1>Book a shoot</h1>
   <p class="lead">Tell me what you're planning. I reply ${esc(site.responseTime)}.</p>
+  ${site.phone || igUrl ? `<p class="book-alt">Rather text or DM?${site.phone ? ` <a href="sms:${esc(site.phone.replace(/[^\d+]/g, ""))}">${esc(site.phone)}</a>` : ""}${site.phone && igUrl ? " ·" : ""}${igUrl ? ` <a href="${igUrl}" rel="noopener">@${esc(site.instagram)}</a>` : ""}</p>` : ""}
 </div></section>
 <section style="padding-top:0"><div class="wrap book-grid">
   <div>

@@ -8,11 +8,16 @@
   "travelNote": "Based in Atlanta. Available to travel (travel and lodging billed separately).",
   "positioning": "The Big Picture is an Atlanta film and photography studio led by Austin J. Best, aka Mr. WhoShotCha. Cinematic work for artists, brands and couples, with 14 years behind the lens.",
   "email": "austinbest@tbpvisuals.com",
-  "phone": "",
-  "instagram": "",
+  "phone": "(912) 210-1675",
+  "instagram": "callmemr_best",
   "formEndpoint": "https://formsubmit.co/ajax/c407f3ab1bbed7936003ec2d292f9a08",
   "callBookingUrl": "",
   "callMinimum": 800,
   "responseTime": "within 24 hours",
-  "_todo": "Fill in email, phone and instagram (handle without @). formEndpoint = where the booking form sends (CRM or Formspree URL). callBookingUrl = your 15-minute call scheduling link."
+  "_todo": "Fill in email, phone and instagram (handle without @). formEndpoint = where the booking form sends (CRM or Formspree URL). callBookingUrl = your 15-minute call scheduling link.",
+  "payments": {
+    "cashapp": "$tbpvisuals",
+    "zelle": "(912) 210-1675",
+    "applepay": "(912) 210-1675"
+  }
 }

@@ -360,3 +360,6 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 .pkg-table td { color: var(--mist); }
 .pkg-table td:nth-child(2) { color: var(--amber); font-weight: 600; }
 .pkg-pay { display: block; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--mist); }
+.foot-pay { color: var(--mist); font-size: 15px; }
+.book-alt { margin-top: 10px; color: var(--mist); }
+.book-alt a { color: var(--amber); }
