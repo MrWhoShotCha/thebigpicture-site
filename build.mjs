@@ -1,6 +1,6 @@
 // The Big Picture — static site builder (no dependencies).
 // Run: node build.mjs   → writes the finished site to ./dist
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 
@@ -22,7 +22,7 @@ const igUrl = site.instagram ? `https://instagram.com/${site.instagram.replace(/
 const pages = [];
 
 // Cache-busting: every asset URL gets ?v=<hash of the code>, so browsers always load the latest styles and scripts.
-const VER = createHash("sha1").update(["styles.css", "js/camera.js", "js/gallery.js", "js/book.js", "js/site.js"].map((f) => readFileSync(join(ROOT, "src", f))).join("")).digest("hex").slice(0, 8);
+const VER = createHash("sha1").update(["styles.css", ...readdirSync(join(ROOT, "src", "js")).filter((f) => f.endsWith(".js")).sort().map((f) => "js/" + f)].map((f) => readFileSync(join(ROOT, "src", f))).join("")).digest("hex").slice(0, 8);
 
 function write(path, html) {
   html = html.replace(/(\/assets\/[\w\/.-]+\.(?:css|js))(?=["'])/g, `$1?v=${VER}`);
