@@ -42,9 +42,10 @@
       if (s.payNote && /\$/.test(t.price || "")) html += `<p class="pkg-dep">${esc(s.payNote)}: ${esc(String(t.price).replace(/\s*\/\s*month/, ""))}</p>`;
       const base = num(t.price);
       if (s.multiMonth && base) {
-        const rows = [{ months: 1, off: 0 }, ...s.multiMonth].map((m) => {
+        const rows = [{ months: 1, off: 0, pay: "Month-to-month" }, ...s.multiMonth].map((m) => {
           const per = base * (1 - m.off / 100);
-          return `<tr><th scope="row">${m.months} month${m.months > 1 ? "s" : ""}</th><td>${money(per)} / month</td><td>${money(per * m.months)} total</td><td>${m.off ? `<span class="pkg-save">Save ${m.off}% · ${money(base * m.months - per * m.months)}</span>` : "Month-to-month"}</td></tr>`;
+          const due = /up front/i.test(m.pay) ? `${money(per * m.months)} due to start` : `${money(per * m.months)} total`;
+          return `<tr><th scope="row">${m.months} month${m.months > 1 ? "s" : ""}<span class="pkg-pay">${esc(m.pay || "")}</span></th><td>${money(per)} / month</td><td>${due}</td><td>${m.off ? `<span class="pkg-save">Save ${m.off}% · ${money(base * m.months - per * m.months)}</span>` : ""}</td></tr>`;
         }).join("");
         html += `<div class="pkg-multi"><h3>Book more months, save more</h3><div class="pkg-table-wrap"><table class="pkg-table">${rows}</table></div></div>`;
       }

@@ -359,3 +359,4 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 .pkg-table th { font-weight: 600; color: #F0ECE4; }
 .pkg-table td { color: var(--mist); }
 .pkg-table td:nth-child(2) { color: var(--amber); font-weight: 600; }
+.pkg-pay { display: block; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--mist); }
