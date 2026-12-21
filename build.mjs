@@ -472,16 +472,16 @@ function servicesPage() {
   <div class="notes" style="margin-top:28px">
     <div class="note"><h3>Add-ons</h3><p>Rush delivery, extra revisions, extra locations, usage rights and raw footage are priced separately. Weddings can add extra hours and albums.</p></div>
     <div class="note"><h3>Travel</h3><p>Outside Atlanta, travel, lodging and meals are billed on top of your package, plus a travel day rate for time in transit.</p></div>
-    <div class="note"><h3>Payment</h3><p>50% deposit to book your date. The balance is due before final delivery.</p></div>
+    <div class="note"><h3>Payment</h3><p>50% deposit to book your date. The balance is due before final delivery. Monthly retainers are paid in full at the start of each month.</p></div>
   </div>
 </div></section>
 ${ctaBand()}`;
-  const pkgData = JSON.stringify(services.map(({ id, name, bookAs, category, tiers }) => ({ id, name, book: bookAs || category, tiers }))).replace(/</g, "\\u003c");
+  const pkgData = JSON.stringify(services.map(({ id, name, bookAs, category, tiers, payNote, terms }) => ({ id, name, book: bookAs || category, tiers, payNote, terms }))).replace(/</g, "\\u003c");
   const pkgDialog = `
 <dialog class="pkg" id="pkg" aria-labelledby="pkgTitle"><div class="pkg-inner">
   <div class="pkg-head"><div><p class="eyebrow" id="pkgService"></p><h2 id="pkgTitle"></h2><span class="price-tag" id="pkgPrice"></span></div><button type="button" class="btn close-btn" id="pkgClose" aria-label="Close">✕ Close</button></div>
   <div id="pkgBody"></div>
-  <ul class="pkg-terms"><li>50% deposit locks your date. The balance is due before final delivery.</li><li>Outside Atlanta, travel and lodging are billed on top, plus a travel day rate.</li><li>Your exact quote comes after a quick call, so it fits what you need.</li></ul>
+  <ul class="pkg-terms" id="pkgTerms"><li>50% deposit locks your date. The balance is due before final delivery.</li><li>Outside Atlanta, travel and lodging are billed on top, plus a travel day rate.</li><li>Your exact quote comes after a quick call, so it fits what you need.</li></ul>
   <div class="btn-row"><a class="btn btn-primary" id="pkgBook" href="/book/">Book this package</a></div>
 </div></dialog>
 <script type="application/json" id="pkg-data">${pkgData}</script>`;

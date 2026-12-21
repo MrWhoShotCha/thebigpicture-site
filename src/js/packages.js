@@ -14,6 +14,8 @@
   };
   const list = (items) => `<ul class="pkg-list">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   let opener = null;
+  const termsEl = document.getElementById("pkgTerms");
+  const defaultTerms = termsEl ? termsEl.innerHTML : "";
 
   function open(svcId, tierIndex, btn) {
     const s = services.find((x) => x.id === svcId);
@@ -36,9 +38,11 @@
     } else {
       html += list(t.details || []);
       const dep = /\$/.test(t.price || "") ? deposit(t.price) : "";
-      html += dep ? `<p class="pkg-dep">Deposit to book: ${esc(dep)}${/–|\+/.test(t.price) ? " (from)" : ""}</p>` : `<p class="pkg-dep">Priced after a quick call about what you need.</p>`;
+      if (s.payNote && /\$/.test(t.price || "")) html += `<p class="pkg-dep">${esc(s.payNote)}: ${esc(String(t.price).replace(/\s*\/\s*month/, ""))}</p>`;
+      else html += dep ? `<p class="pkg-dep">Deposit to book: ${esc(dep)}${/–|\+/.test(t.price) ? " (from)" : ""}</p>` : `<p class="pkg-dep">Priced after a quick call about what you need.</p>`;
     }
     $("pkgBody").innerHTML = html;
+    if (termsEl) termsEl.innerHTML = s.terms && s.terms.length ? s.terms.map((x) => `<li>${esc(x)}</li>`).join("") : defaultTerms;
     $("pkgBook").href = `/book/?service=${encodeURIComponent(s.book)}&package=${encodeURIComponent(s.name + " · " + t.name)}`;
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
     $("pkgClose").focus();
