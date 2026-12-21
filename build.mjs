@@ -476,7 +476,7 @@ function servicesPage() {
   </div>
 </div></section>
 ${ctaBand()}`;
-  const pkgData = JSON.stringify(services.map(({ id, name, bookAs, category, tiers, payNote, terms }) => ({ id, name, book: bookAs || category, tiers, payNote, terms }))).replace(/</g, "\\u003c");
+  const pkgData = JSON.stringify(services.map(({ id, name, bookAs, category, tiers, payNote, terms, multiMonth }) => ({ id, name, book: bookAs || category, tiers, payNote, terms, multiMonth }))).replace(/</g, "\\u003c");
   const pkgDialog = `
 <dialog class="pkg" id="pkg" aria-labelledby="pkgTitle"><div class="pkg-inner">
   <div class="pkg-head"><div><p class="eyebrow" id="pkgService"></p><h2 id="pkgTitle"></h2><span class="price-tag" id="pkgPrice"></span></div><button type="button" class="btn close-btn" id="pkgClose" aria-label="Close">✕ Close</button></div>

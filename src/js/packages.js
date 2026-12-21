@@ -12,6 +12,7 @@
     const m = String(price).match(/\$([\d,]+)/);
     return m ? money(parseInt(m[1].replace(/,/g, ""), 10) / 2) : "";
   };
+  const num = (price) => { const m = String(price).match(/\$([\d,]+)/); return m ? parseInt(m[1].replace(/,/g, ""), 10) : 0; };
   const list = (items) => `<ul class="pkg-list">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   let opener = null;
   const termsEl = document.getElementById("pkgTerms");
@@ -39,6 +40,14 @@
       html += list(t.details || []);
       const dep = /\$/.test(t.price || "") ? deposit(t.price) : "";
       if (s.payNote && /\$/.test(t.price || "")) html += `<p class="pkg-dep">${esc(s.payNote)}: ${esc(String(t.price).replace(/\s*\/\s*month/, ""))}</p>`;
+      const base = num(t.price);
+      if (s.multiMonth && base) {
+        const rows = [{ months: 1, off: 0 }, ...s.multiMonth].map((m) => {
+          const per = base * (1 - m.off / 100);
+          return `<tr><th scope="row">${m.months} month${m.months > 1 ? "s" : ""}</th><td>${money(per)} / month</td><td>${money(per * m.months)} total</td><td>${m.off ? `<span class="pkg-save">Save ${m.off}% · ${money(base * m.months - per * m.months)}</span>` : "Month-to-month"}</td></tr>`;
+        }).join("");
+        html += `<div class="pkg-multi"><h3>Book more months, save more</h3><div class="pkg-table-wrap"><table class="pkg-table">${rows}</table></div></div>`;
+      }
       else html += dep ? `<p class="pkg-dep">Deposit to book: ${esc(dep)}${/–|\+/.test(t.price) ? " (from)" : ""}</p>` : `<p class="pkg-dep">Priced after a quick call about what you need.</p>`;
     }
     $("pkgBody").innerHTML = html;

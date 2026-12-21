@@ -43,7 +43,7 @@
     "name": "Monthly Content Retainers",
     "category": "commercials-promos",
     "startingAt": "Starter $1,200 · Growth $1,800 · Premium $2,500 / month",
-    "blurb": "A steady stream of video and photo content for local businesses, every month. Month-to-month, no long contract.",
+    "blurb": "A steady stream of video and photo content for local businesses, every month. Month-to-month, no long contract. Book 2 months and save 5%, or 3 months and save 10%.",
     "tiers": [
       {
         "name": "Starter",
@@ -77,10 +77,21 @@
     "payNote": "Due to start (first month in full)",
     "terms": [
       "Each month is paid in full up front. The first month is due to start, then you're billed on the 1st of every month.",
+      "Book 2 months together and save 5%, or 3 months and save 10%. The discount applies to every month in that booking.",
       "Payment is due by the 5th. If it hasn't come in, work pauses until it does.",
       "Month-to-month: book a single month or keep it going. Give 30 days' notice to cancel an ongoing plan.",
       "Unused videos or sessions roll over one month, then expire.",
       "Outside Atlanta, travel and lodging are billed on top, plus a travel day rate."
+    ],
+    "multiMonth": [
+      {
+        "months": 2,
+        "off": 5
+      },
+      {
+        "months": 3,
+        "off": 10
+      }
     ]
   },
   {
